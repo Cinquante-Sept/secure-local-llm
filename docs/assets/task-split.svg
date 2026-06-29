@@ -1,0 +1,54 @@
+<svg width="100%" viewBox="0 0 680 456" role="img" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans JP',sans-serif" fill="#1f2328">
+<title>ローカルLLMとClaudeのタスク分担マトリクス</title>
+<desc>機密が必要かと高度推論が必要かの2軸で4象限に分ける。機密不要かつ軽い推論／機密必要かつ軽い推論はローカルLLM単独でClaudeトークン0、機密不要かつ高度推論はClaude単独、機密必要かつ高度推論はハイブリッド（Claudeが匿名データで設計し、ローカルが実値で実行）。資料作成やMVP開発は右下のハイブリッドに該当する。</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect x="1.5" y="1.5" width="677" height="453" rx="16" fill="#ffffff" stroke="#e4e8ec"/>
+
+<text x="40" y="28" font-size="16" font-weight="700">タスク分担：ローカルLLM と Claude の使い分け</text>
+
+<text x="304" y="70" font-size="11" font-weight="600" text-anchor="middle" fill="#59636e">推論：軽い</text>
+<text x="520" y="70" font-size="11" font-weight="600" text-anchor="middle" fill="#59636e">推論：高度</text>
+<text x="44" y="147" font-size="10.5" font-weight="600" fill="#59636e">機密：不要</text>
+<text x="44" y="277" font-size="10.5" font-weight="600" fill="#59636e">機密：必要</text>
+
+<rect x="196" y="78" width="432" height="260" rx="10" fill="none" stroke="#d1d9e0" stroke-width="1.5"/>
+<line x1="412" y1="78" x2="412" y2="338" stroke="#d1d9e0" stroke-width="1.5"/>
+<line x1="196" y1="208" x2="628" y2="208" stroke="#d1d9e0" stroke-width="1.5"/>
+<rect x="412" y="208" width="216" height="130" rx="9" fill="#eaf2ff" stroke="#2f6df6" stroke-width="2"/>
+
+<text x="208" y="106" font-size="12" font-weight="700">ローカルLLM 単独</text>
+<text x="208" y="130" font-size="10.5" fill="#59636e">抽出・整形・分類・要約</text>
+<text x="208" y="154" font-size="10.5" font-weight="600" fill="#2f6df6">Claudeトークン 0</text>
+
+<text x="424" y="106" font-size="12" font-weight="700">Claude 単独</text>
+<text x="424" y="130" font-size="10.5" fill="#59636e">調査・難問・対外文章</text>
+<text x="424" y="154" font-size="10.5" fill="#59636e">機密を含まない領域</text>
+
+<text x="208" y="236" font-size="12" font-weight="700">ローカルLLM 単独</text>
+<text x="208" y="260" font-size="10.5" fill="#59636e">実データ差込・社内資料</text>
+<text x="208" y="281" font-size="10.5" fill="#59636e">テンプレ生成</text>
+<text x="208" y="305" font-size="10.5" font-weight="600" fill="#2f6df6">Claudeトークン 0</text>
+
+<text x="424" y="236" font-size="12" font-weight="700" fill="#2f6df6">★ ハイブリッド</text>
+<text x="424" y="260" font-size="10.5" fill="#59636e">Claudeが匿名データで設計</text>
+<text x="424" y="281" font-size="10.5" fill="#59636e">→ ローカルが実値で実行</text>
+<text x="424" y="305" font-size="10.5" font-weight="600" fill="#2f6df6">資料作成・MVPはここ</text>
+
+<text x="40" y="360" font-size="10" font-weight="600" fill="#59636e">機密を含む高度タスクの受け渡し（右下）：</text>
+<rect x="40" y="372" width="168" height="46" rx="9" fill="#f6f8fa" stroke="#e4e8ec" stroke-width="1.5"/>
+<text x="124" y="391" font-size="10.5" font-weight="700" text-anchor="middle">① ローカル</text>
+<text x="124" y="408" font-size="10" text-anchor="middle" fill="#59636e">要約＋トークナイズ</text>
+<path d="M210 395 L248 395" fill="none" stroke="#2f6df6" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="250" y="372" width="168" height="46" rx="9" fill="#f6f8fa" stroke="#e4e8ec" stroke-width="1.5"/>
+<text x="334" y="391" font-size="10.5" font-weight="700" text-anchor="middle">② Claude</text>
+<text x="334" y="408" font-size="10" text-anchor="middle" fill="#59636e">設計・コード雛形</text>
+<path d="M420 395 L458 395" fill="none" stroke="#2f6df6" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="460" y="372" width="168" height="46" rx="9" fill="#f6f8fa" stroke="#e4e8ec" stroke-width="1.5"/>
+<text x="544" y="391" font-size="10.5" font-weight="700" text-anchor="middle">③ ローカル</text>
+<text x="544" y="408" font-size="10" text-anchor="middle" fill="#59636e">再注入・実行・テスト</text>
+</svg>

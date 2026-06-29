@@ -1,0 +1,44 @@
+<svg width="100%" viewBox="0 0 680 436" role="img" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans JP',sans-serif" fill="#1f2328">
+<title>6レイヤ技術スタック</title>
+<desc>上から、専用デスクトップアプリ（Tauri）、オーケストレーションとClaude連携（Claude Agent SDK・検証ゲート・MCP）、機密ゲートウェイ（Microsoft Presidio）、ローカルLLM（Ollama・llama.cpp・Qwen3.6・GLM-5.1）、記憶層（埋め込みとsqlite-vec・LanceDB）、サーバレス同期（Iroh・Automerge・E2E暗号）の6レイヤ構成。</desc>
+
+<rect x="1.5" y="1.5" width="677" height="433" rx="16" fill="#ffffff" stroke="#e4e8ec"/>
+
+<text x="40" y="34" font-size="16" font-weight="700">技術スタック（6レイヤ・上＝ユーザに近い）</text>
+
+<rect x="40" y="58" width="600" height="48" rx="9" fill="#ffffff" stroke="#e4e8ec" stroke-width="1.5"/>
+<circle cx="70" cy="82" r="15" fill="#eaf2ff" stroke="#2f6df6" stroke-width="1.5"/>
+<text x="70" y="87" font-size="13" font-weight="700" text-anchor="middle" fill="#2f6df6">1</text>
+<text x="100" y="79" font-size="12.5" font-weight="700">専用デスクトップアプリ</text>
+<text x="100" y="97" font-size="10.5" fill="#59636e">Tauri（Rust ＋ WebView）</text>
+
+<rect x="40" y="118" width="600" height="48" rx="9" fill="#ffffff" stroke="#e4e8ec" stroke-width="1.5"/>
+<circle cx="70" cy="142" r="15" fill="#eaf2ff" stroke="#2f6df6" stroke-width="1.5"/>
+<text x="70" y="147" font-size="13" font-weight="700" text-anchor="middle" fill="#2f6df6">2</text>
+<text x="100" y="139" font-size="12.5" font-weight="700">オーケストレーション＋Claude連携</text>
+<text x="100" y="157" font-size="10.5" fill="#59636e">Claude Agent SDK ＋ 検証ゲート（自作）＋ MCP</text>
+
+<rect x="40" y="178" width="600" height="48" rx="9" fill="#f5f9ff" stroke="#2f6df6" stroke-width="1.6"/>
+<circle cx="70" cy="202" r="15" fill="#eaf2ff" stroke="#2f6df6" stroke-width="1.5"/>
+<text x="70" y="207" font-size="13" font-weight="700" text-anchor="middle" fill="#2f6df6">3</text>
+<text x="100" y="199" font-size="12.5" font-weight="700">機密ゲートウェイ</text>
+<text x="100" y="217" font-size="10.5" fill="#59636e">Microsoft Presidio（可逆トークナイズ）＋ ポリシー・監査</text>
+
+<rect x="40" y="238" width="600" height="48" rx="9" fill="#ffffff" stroke="#e4e8ec" stroke-width="1.5"/>
+<circle cx="70" cy="262" r="15" fill="#eaf2ff" stroke="#2f6df6" stroke-width="1.5"/>
+<text x="70" y="267" font-size="13" font-weight="700" text-anchor="middle" fill="#2f6df6">4</text>
+<text x="100" y="259" font-size="12.5" font-weight="700">ローカルLLM</text>
+<text x="100" y="277" font-size="10.5" fill="#59636e">Ollama・llama.cpp ＋ Qwen3.6・GLM-5.1（コード）</text>
+
+<rect x="40" y="298" width="600" height="48" rx="9" fill="#ffffff" stroke="#e4e8ec" stroke-width="1.5"/>
+<circle cx="70" cy="322" r="15" fill="#eaf2ff" stroke="#2f6df6" stroke-width="1.5"/>
+<text x="70" y="327" font-size="13" font-weight="700" text-anchor="middle" fill="#2f6df6">5</text>
+<text x="100" y="319" font-size="12.5" font-weight="700">記憶層（RAG）</text>
+<text x="100" y="337" font-size="10.5" fill="#59636e">埋め込み（bge・nomic）＋ sqlite-vec・LanceDB</text>
+
+<rect x="40" y="358" width="600" height="48" rx="9" fill="#ffffff" stroke="#e4e8ec" stroke-width="1.5"/>
+<circle cx="70" cy="382" r="15" fill="#eaf2ff" stroke="#2f6df6" stroke-width="1.5"/>
+<text x="70" y="387" font-size="13" font-weight="700" text-anchor="middle" fill="#2f6df6">6</text>
+<text x="100" y="379" font-size="12.5" font-weight="700">サーバレス同期</text>
+<text x="100" y="397" font-size="10.5" fill="#59636e">Iroh（P2P）＋ Automerge（CRDT）＋ E2E暗号</text>
+</svg>

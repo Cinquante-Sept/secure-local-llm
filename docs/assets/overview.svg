@@ -1,0 +1,61 @@
+<svg width="100%" viewBox="0 0 680 486" role="img" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans JP',sans-serif" fill="#1f2328">
+<title>ローカルLLMをClaudeの機密ゲートウェイとして使う構成図</title>
+<desc>社内データをローカルLLMとベクトルメモリに蓄積し、機密ゲートウェイ（リダクション・ポリシー・監査・復元）を通してClaudeへ機密を伏せた情報だけを渡す。データはP2P・E2E暗号でメンバー間にサーバレス同期し、全体を専用デスクトップアプリで管理する。</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect x="1.5" y="1.5" width="677" height="483" rx="16" fill="#ffffff" stroke="#e4e8ec"/>
+
+<text x="40" y="28" font-size="16" font-weight="700">ローカルLLM × Claude：機密ゲートウェイ構成</text>
+
+<rect x="40" y="46" width="428" height="400" rx="14" fill="none" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="56" y="68" font-size="11" font-weight="600" fill="#59636e">専用デスクトップアプリ（管理・可視化UI）</text>
+
+<rect x="56" y="84" width="176" height="248" rx="10" fill="#f7f9fb" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="64" y="105" font-size="12" font-weight="700">ローカル（セキュアゾーン）</text>
+<rect x="64" y="116" width="160" height="86" rx="8" fill="#ffffff" stroke="#e4e8ec" stroke-width="1.5"/>
+<text x="74" y="140" font-size="12" font-weight="600">社内データ</text>
+<text x="74" y="162" font-size="10.5" fill="#59636e">案件・顧客・契約</text>
+<text x="74" y="180" font-size="10.5" fill="#59636e">コード・議事録・資料</text>
+<rect x="64" y="214" width="160" height="104" rx="8" fill="#ffffff" stroke="#e4e8ec" stroke-width="1.5"/>
+<text x="74" y="238" font-size="12" font-weight="600">ローカルLLM＋</text>
+<text x="74" y="256" font-size="12" font-weight="600">ベクトルメモリ</text>
+<text x="74" y="282" font-size="10.5" fill="#59636e">横断検索・自動分類</text>
+<text x="74" y="300" font-size="10.5" fill="#59636e">機密判定・一次回答</text>
+<path d="M144 202 L144 214" fill="none" stroke="#2f6df6" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+<rect x="248" y="84" width="204" height="248" rx="10" fill="#f5f9ff" stroke="#2f6df6" stroke-width="1.5"/>
+<text x="258" y="105" font-size="12" font-weight="700" fill="#2f6df6">機密ゲートウェイ</text>
+<rect x="258" y="118" width="184" height="42" rx="7" fill="#ffffff" stroke="#e4e8ec" stroke-width="1.5"/>
+<text x="350" y="144" font-size="11" text-anchor="middle">リダクション・トークナイズ</text>
+<rect x="258" y="170" width="184" height="42" rx="7" fill="#ffffff" stroke="#e4e8ec" stroke-width="1.5"/>
+<text x="350" y="196" font-size="11" text-anchor="middle">ポリシー・承認フロー</text>
+<rect x="258" y="222" width="184" height="42" rx="7" fill="#ffffff" stroke="#e4e8ec" stroke-width="1.5"/>
+<text x="350" y="248" font-size="11" text-anchor="middle">監査ログ（全送信を記録）</text>
+<rect x="258" y="274" width="184" height="42" rx="7" fill="#ffffff" stroke="#e4e8ec" stroke-width="1.5"/>
+<text x="350" y="300" font-size="11" text-anchor="middle">復元（実値に戻す）</text>
+
+<path d="M232 208 L248 208" fill="none" stroke="#2f6df6" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+<text x="476" y="146" font-size="9" text-anchor="middle" fill="#2f6df6">― 機密境界 ―</text>
+<path d="M452 188 L500 188" fill="none" stroke="#2f6df6" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="476" y="180" font-size="9.5" text-anchor="middle" fill="#2f6df6">伏せた情報のみ</text>
+<path d="M500 224 L452 224" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text x="476" y="240" font-size="9.5" text-anchor="middle" fill="#59636e">回答→実値に復元</text>
+
+<rect x="500" y="150" width="132" height="110" rx="10" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="566" y="198" font-size="13" font-weight="700" text-anchor="middle">Claude</text>
+<text x="566" y="218" font-size="10.5" text-anchor="middle" fill="#59636e">クラウド・高度推論</text>
+
+<rect x="56" y="356" width="396" height="74" rx="10" fill="#f7f9fb" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="64" y="378" font-size="11.5" font-weight="700">P2P・E2E暗号同期（サーバレス）</text>
+<text x="64" y="399" font-size="10.5" fill="#59636e">権限に応じてメンバー間で選択同期・CRDTで衝突なし</text>
+<g fill="none" stroke="#2f6df6" stroke-width="1.3">
+  <line x1="360" y1="416" x2="400" y2="410" stroke-dasharray="3 3"/>
+  <line x1="400" y1="410" x2="436" y2="417" stroke-dasharray="3 3"/>
+  <circle cx="360" cy="416" r="5"/><circle cx="400" cy="410" r="5"/><circle cx="436" cy="417" r="5"/>
+</g>
+</svg>

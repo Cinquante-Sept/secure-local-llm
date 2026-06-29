@@ -1,0 +1,70 @@
+<svg width="100%" viewBox="0 0 680 470" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>タスク実行のシーケンス（検証ゲート＋機密境界の往復）</title>
+<desc>アプリ→司令塔→ローカルLLMで一次実行し検証ゲートにかける。合格なら完成（Claudeトークン0）。不合格なら機密ゲートウェイでトークナイズし、機密境界を越えてClaudeへ伏せた仕様を送り、計画を受けて実値に復元、ローカルで再実行して完成する。</desc>
+<defs>
+  <marker id="sa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<style>
+  text{font-family:"Noto Sans CJK JP",sans-serif}
+  .t{fill:#1f2328}
+  .s{fill:#59636e}
+  .i{fill:#2f6df6}
+  .hd{fill:#f1f4f8;stroke:#d1d9e0;stroke-width:1.4}
+  .life{stroke:#c9ced6;stroke-width:1.2;stroke-dasharray:3 4}
+  .bound{stroke:#9aa1ab;stroke-width:1.2;stroke-dasharray:2 4}
+  .call{stroke:#2f6df6;stroke-width:1.6;fill:none}
+  .ret{stroke:#59636e;stroke-width:1.4;fill:none;stroke-dasharray:5 3}
+  .sep{stroke:#e4e8ec;stroke-width:1}
+</style>
+
+<rect x="1.5" y="1.5" width="677" height="467" rx="16" fill="#ffffff" stroke="#e4e8ec"/>
+<text x="30" y="28" class="t" font-size="15" font-weight="700">タスク実行フロー（検証ゲート ＋ 機密境界の往復）</text>
+
+<line class="life" x1="86" y1="78" x2="86" y2="430"/>
+<line class="life" x1="192" y1="78" x2="192" y2="430"/>
+<line class="life" x1="298" y1="78" x2="298" y2="430"/>
+<line class="life" x1="398" y1="78" x2="398" y2="430"/>
+<line class="life" x1="498" y1="78" x2="498" y2="430"/>
+<line class="life" x1="600" y1="78" x2="600" y2="430"/>
+
+<line class="bound" x1="549" y1="84" x2="549" y2="424"/>
+<text x="549" y="98" class="i" font-size="8" text-anchor="middle">機密境界</text>
+
+<rect x="38" y="46" width="96" height="32" rx="7" class="hd"/><text x="86" y="66" class="t" font-size="10" font-weight="700" text-anchor="middle">アプリ</text>
+<rect x="144" y="46" width="96" height="32" rx="7" class="hd"/><text x="192" y="66" class="t" font-size="10" font-weight="700" text-anchor="middle">司令塔(Py)</text>
+<rect x="250" y="46" width="96" height="32" rx="7" class="hd"/><text x="298" y="66" class="t" font-size="10" font-weight="700" text-anchor="middle">ローカルLLM</text>
+<rect x="350" y="46" width="96" height="32" rx="7" class="hd"/><text x="398" y="66" class="t" font-size="10" font-weight="700" text-anchor="middle">検証ゲート</text>
+<rect x="450" y="46" width="96" height="32" rx="7" class="hd"/><text x="498" y="66" class="t" font-size="10" font-weight="700" text-anchor="middle">ゲートウェイ</text>
+<rect x="552" y="46" width="96" height="32" rx="7" class="hd"/><text x="600" y="66" class="t" font-size="10" font-weight="700" text-anchor="middle">Claude</text>
+
+<text x="139" y="103" class="s" font-size="9" text-anchor="middle">タスク依頼</text>
+<path class="call" d="M86 108 L192 108" marker-end="url(#sa)"/>
+<text x="245" y="133" class="s" font-size="9" text-anchor="middle">一次実行</text>
+<path class="call" d="M192 138 L298 138" marker-end="url(#sa)"/>
+<text x="245" y="159" class="s" font-size="9" text-anchor="middle">一次結果</text>
+<path class="ret" d="M298 164 L192 164" marker-end="url(#sa)"/>
+<text x="295" y="185" class="s" font-size="9" text-anchor="middle">検証</text>
+<path class="call" d="M192 190 L398 190" marker-end="url(#sa)"/>
+
+<line class="sep" x1="36" y1="210" x2="652" y2="210"/>
+<text x="40" y="207" class="i" font-size="9" font-weight="600">［合格］</text>
+<text x="295" y="231" class="s" font-size="9" text-anchor="middle">OK</text>
+<path class="ret" d="M398 236 L192 236" marker-end="url(#sa)"/>
+<text x="139" y="259" class="i" font-size="9" text-anchor="middle">完成（トークン0）</text>
+<path class="call" d="M192 264 L86 264" marker-end="url(#sa)"/>
+
+<line class="sep" x1="36" y1="286" x2="652" y2="286"/>
+<text x="40" y="283" class="s" font-size="9" font-weight="600">［不合格：エスカレーション］</text>
+<text x="345" y="307" class="s" font-size="9" text-anchor="middle">トークナイズ</text>
+<path class="call" d="M192 312 L498 312" marker-end="url(#sa)"/>
+<text x="549" y="333" class="s" font-size="9" text-anchor="middle">伏せた仕様＋文脈</text>
+<path class="call" d="M498 338 L600 338" marker-end="url(#sa)"/>
+<text x="549" y="359" class="s" font-size="9" text-anchor="middle">計画（伏字）</text>
+<path class="ret" d="M600 364 L498 364" marker-end="url(#sa)"/>
+<text x="345" y="385" class="s" font-size="9" text-anchor="middle">実値に復元</text>
+<path class="call" d="M498 390 L192 390" marker-end="url(#sa)"/>
+<text x="245" y="411" class="i" font-size="9" text-anchor="middle">再実行→再検証→完成</text>
+<path class="call" d="M192 416 L298 416" marker-end="url(#sa)"/>
+</svg>
